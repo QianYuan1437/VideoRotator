@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#6961a3"/><stop offset=".44" stop-color="#eca1a2"/><stop offset=".64" stop-color="#ffd298"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#ffb993"/><stop offset="1" stop-color="#926aa5"/>
+    </linearGradient>
+    <g id="fir" fill="#201c40">
+      <path d="M0 0 9 29 5 27 14 50 9 48 18 72 11 68 23 95H-23L-11 68-18 72-9 48-14 50-5 27-9 29Z"/>
+      <path d="M-2 85h4v25h-4z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v500H0z"/>
+  <circle cx="255" cy="213" r="77" fill="#ffe2aa"/>
+  <path fill="#ffe7bb" d="M86 173h155l-97 4H47zm74 15h137l-81 3H108zm512-58h128v4H566z" opacity=".52"/>
+  <path d="M0 261 135 205 222 247 283 221 336 234 404 178 464 208 498 196 625 257 800 188V350H0Z" fill="#c47793"/>
+  <path d="m0 160 67 52 39 12 92 70 119-34 68-39 38 11 150-83 45 18 67-35 115 9v219H0Z" fill="#935c88"/>
+  <path d="m0 188 79 36 84 67 88 22 60-23 68-12 135-73 47-17 32 10 100-40 29-3 78-42v242H0Z" fill="#694c80"/>
+  <path fill="url(#water)" d="M0 314h800v186H0z"/>
+  <path d="M200 320h84l-25 3h-40zm-37 10h162l-33 4h-54zm48 13h100l-9 4H177zm-32 15h96l58 5H140zm9 23h118l-102 4zm31 16h61l18 3h-97z" fill="#ffe5ae"/>
+  <path d="m800 198-140 24-143 54-68 14-107 43 181 18-90 15 367 63zM0 227l164 81 50 9L0 350z" fill="#493966"/>
+  <path d="m0 273 87 47 13 31 72 17 55 40L0 472zm800-62-131 50-36 37-85 36-62 51-40 18-78 97h432Z" fill="#33295a"/>
+  <path d="M0 41Q446 174 800 93M0 50Q446 183 800 102" fill="none" stroke="#271e40" stroke-width="3"/>
+  <g transform="translate(471 123)">
+    <path d="M-19-5v13h38V-5M0 8v24q0 15-17 15v9" stroke="#211c3f" stroke-width="7" fill="none"/>
+    <path d="M-62 68q0-15 18-15h86q17 0 19 18l5 55q2 21-21 24h-92q-21-2-20-23Z" fill="#201c40"/>
+    <path d="M-66 121h132v8q0 18-20 18h-93q-19 0-19-18zm4-53q2-13 17-13h88q14 0 17 13Z" fill="#f86e52"/>
+    <path d="M-52 76h31v35h-34zm39 0h28v35h-28zm36 0h28l4 35H23Z" fill="#ffc59c"/>
+    <path d="m-21 91-22 20h22zm8-5 11-10h17v11l-28 24zM23 91l21-15h7l-28 27z" fill="#ef9d87"/>
+    <path d="M-64 126H65" stroke="#ffb279" stroke-width="4"/>
+  </g>
+  <path d="M0 325q115 76 289 117 83 11 176-12L800 297v203H0Z" fill="#201c40"/>
+  <use href="#fir" transform="translate(21 183) scale(2.2)"/>
+  <use href="#fir" transform="translate(75 250) scale(1.6)"/>
+  <use href="#fir" transform="translate(138 293) scale(1.4)"/>
+  <use href="#fir" transform="translate(190 335)"/>
+  <use href="#fir" transform="translate(245 378) scale(.8)"/>
+  <use href="#fir" transform="translate(576 298) scale(1.2)"/>
+  <use href="#fir" transform="translate(632 229) scale(1.6)"/>
+  <use href="#fir" transform="translate(689 171) scale(2)"/>
+  <use href="#fir" transform="translate(751 92) scale(2.8)"/>
+  <use href="#fir" transform="translate(800 162) scale(2)"/>
+</svg>

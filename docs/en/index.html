@@ -1,229 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VideoRotator - Features &amp; Development Guide</title>
-<style>
-  :root{
-    --primary:#7E57C2; --primary-light:#B39DDB; --primary-dark:#5E35B1;
-    --bg:#F8F4FC; --card:#FFFFFF; --text:#2D2B3A; --muted:#6E6A80;
-    --radius-card:20px; --radius-box:16px; --radius-chip:12px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
-  a{color:var(--primary);text-decoration:none;}
-  a:hover{text-decoration:underline;}
-  .container{max-width:1080px;margin:0 auto;padding:0 24px;}
-
-  header{background:linear-gradient(135deg,var(--primary-dark),var(--primary-light));color:#fff;padding:72px 0 64px;border-radius:0 0 32px 32px;}
-  .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;}
-  .nav .logo{font-weight:700;font-size:18px;}
-  .nav .links a{color:#fff;margin-left:20px;font-size:14px;opacity:.92;}
-  .hero h1{font-size:44px;font-weight:800;margin-bottom:16px;}
-  .hero p{font-size:18px;opacity:.94;max-width:720px;margin-bottom:32px;}
-  .btns{display:flex;gap:14px;flex-wrap:wrap;}
-  .btn{display:inline-block;padding:13px 28px;border-radius:var(--radius-box);font-weight:600;font-size:15px;transition:.2s;}
-  .btn:hover{text-decoration:none;transform:translateY(-2px);}
-  .btn-white{background:#fff;color:var(--primary-dark);}
-  .btn-outline{border:2px solid rgba(255,255,255,.75);color:#fff;}
-
-  section{padding:56px 0;}
-  h2{font-size:30px;font-weight:800;margin-bottom:8px;}
-  .sub{color:var(--muted);margin-bottom:36px;font-size:15px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
-  .card{background:var(--card);border-radius:var(--radius-card);padding:26px;box-shadow:0 4px 16px rgba(94,53,177,.07);}
-  .card .icon{width:46px;height:46px;border-radius:var(--radius-chip);background:#EDE7F6;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
-  .card h3{font-size:17px;font-weight:700;margin-bottom:8px;}
-  .card p{font-size:14px;color:var(--muted);}
-  .chip{display:inline-block;background:#EDE7F6;color:var(--primary-dark);border-radius:var(--radius-chip);padding:3px 12px;font-size:13px;font-weight:600;margin:4px 6px 0 0;}
-
-  .swatches{display:flex;flex-wrap:wrap;gap:14px;}
-  .swatch{width:112px;text-align:center;}
-  .swatch .box{height:56px;border-radius:var(--radius-chip);border:1px solid rgba(0,0,0,.08);margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;}
-  .swatch span{font-size:13px;color:var(--muted);}
-
-  .steps{counter-reset:step;display:grid;gap:16px;}
-  .step{background:var(--card);border-radius:var(--radius-box);padding:20px 24px 20px 66px;position:relative;box-shadow:0 3px 12px rgba(94,53,177,.06);}
-  .step::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
-  .step h4{font-size:15px;margin-bottom:4px;}
-  .step p{font-size:14px;color:var(--muted);}
-  code{background:#EDE7F6;color:var(--primary-dark);border-radius:6px;padding:2px 8px;font-family:Consolas,Menlo,monospace;font-size:13px;}
-
-  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius-card);overflow:hidden;box-shadow:0 4px 16px rgba(94,53,177,.07);}
-  th,td{text-align:left;padding:13px 18px;font-size:14px;border-bottom:1px solid #F0EBF7;}
-  th{background:#EDE7F6;color:var(--primary-dark);font-weight:700;}
-  tr:last-child td{border-bottom:none;}
-
-  footer{background:var(--primary-dark);color:rgba(255,255,255,.85);padding:36px 0;border-radius:32px 32px 0 0;margin-top:40px;font-size:14px;text-align:center;}
-  footer a{color:#D1C4E9;}
-  @media(max-width:640px){.hero h1{font-size:32px;} .nav .links{display:none;}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VideoRotator · Lossless video rotation for Android</title>
+  <meta name="description" content="Rotate Android videos 90° without cropping or re-encoding. Preview orientation, download the APK and explore the batch queue, player and developer guide.">
+  <meta name="theme-color" content="#f7f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191723" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../preview.js" defer></script>
 </head>
 <body>
-
-<header>
-  <div class="container">
-    <div class="nav">
-      <div class="logo">🎬 VideoRotator</div>
-      <div class="links">
-        <a href="#features">Features</a>
-        <a href="#design">Design</a>
-        <a href="#dev">Development</a>
-        <a href="../../index.html">中文</a>
-        <a href="https://github.com/QianYuan1437/VideoRotator">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./" translate="no"><img src="../icon.png" width="35" height="35" alt="">VideoRotator</a>
+    <nav aria-label="Navigation">
+      <a href="#features">Features</a>
+      <a href="#design">Themes</a>
+      <a href="#dev">Developers</a>
+      <a href="https://github.com/QianYuan1437/VideoRotator">GitHub</a>
+      <a href="../index.html" lang="zh-CN">中文</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div>
+        <h1>Rotate clips.<br>No cropping.</h1>
+        <p>Turn clips 90° in either direction on Android. VideoRotator updates orientation metadata without re-encoding and keeps your original file.</p>
+        <a class="download" href="https://github.com/QianYuan1437/VideoRotator/releases/download/v0.1.7/VideoRotator-v0.1.7.apk">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Download APK
+        </a>
+        <a href="https://github.com/QianYuan1437/VideoRotator/releases">All releases</a>
+        <small>Android 7.0+ · <span id="version">v0.1.7</span></small>
       </div>
-    </div>
-    <div class="hero">
-      <h1>VideoRotator</h1>
-      <p>Rotate landscape videos 90° into portrait — metadata-only rotation with no cropping and no re-encoding. Completes in seconds with lossless quality. Ships with a Bilibili-style player and a rounded light-purple design language.</p>
-      <div class="btns">
-        <a class="btn btn-white" href="https://github.com/QianYuan1437/VideoRotator/releases">⬇ Download APK</a>
-        <a class="btn btn-outline" href="https://github.com/QianYuan1437/VideoRotator">Source Code</a>
+      <figure>
+        <div class="preview">
+          <img src="../alpine.svg" alt="Alpine cable car illustration for previewing orientation" width="800" height="500" fetchpriority="high">
+        </div>
+        <figcaption hidden>
+          <span>Sample frame</span>
+          <div class="controls">
+            <button type="button" data-angle="-90" aria-pressed="false" aria-label="Rotate left 90 degrees">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>90°
+            </button>
+            <button type="button" data-angle="0" aria-pressed="true">Original</button>
+            <button type="button" data-angle="90" aria-pressed="false" aria-label="Rotate right 90 degrees">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg>90°
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="features" class="section">
+      <h2>From selection<br>to playback</h2>
+      <div>
+        <h3>Pick your clips</h3>
+        <p>Browse folders or filter by conversion status. See landscape and portrait labels, then switch between originals and converted copies.</p>
+        <h3>Set rotation and destination</h3>
+        <p>Choose the app folder, Movies, DCIM, Download or a custom location. Single and batch jobs share your defaults. Up to two jobs run in the background with notifications, cancellation and retry.</p>
+        <h3>Review the result</h3>
+        <p>Play at 0.5× to 2× speed, double-tap to pause, and swipe on either side for brightness or volume. Test one clip in your target player first, as it needs to honor orientation metadata.</p>
       </div>
-    </div>
-  </div>
-</header>
-
-<section id="features">
-  <div class="container">
-    <h2>Features</h2>
-    <p class="sub">A complete loop from conversion to playback</p>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">🔄</div>
-        <h3>Landscape → Portrait, Lossless</h3>
-        <p>Uses <code>setOrientationHint</code> with MediaExtractor + MediaMuxer to change orientation metadata — no re-encoding, no cropping, no quality loss. Finishes in seconds. Clockwise or counter-clockwise 90°.</p>
+    </section>
+    <section id="design" class="section">
+      <h2>Preview a theme</h2>
+      <div>
+        <p>Pick a color to preview the play button. The app remembers your accent and light, dark or system mode.</p>
+        <div class="palette" hidden>
+          <div class="play" aria-hidden="true"></div>
+          <fieldset>
+            <legend>Accent</legend>
+            <label><input type="radio" style="--swatch:#B39DDB" name="color" value="#B39DDB" checked><span>Lilac</span></label>
+            <label><input type="radio" style="--swatch:#F48FB1" name="color" value="#F48FB1"><span>Blossom</span></label>
+            <label><input type="radio" style="--swatch:#90CAF9" name="color" value="#90CAF9"><span>Sky</span></label>
+            <label><input type="radio" style="--swatch:#80CBC4" name="color" value="#80CBC4"><span>Mint</span></label>
+            <label><input type="radio" style="--swatch:#FFCC80" name="color" value="#FFCC80"><span>Orange</span></label>
+            <label><input type="radio" style="--swatch:#E57373" name="color" value="#E57373"><span>Rose</span></label>
+            <label><input type="radio" style="--swatch:#FFF59D" name="color" value="#FFF59D"><span>Lemon</span></label>
+            <label><input type="radio" style="--swatch:#B0BEC5" name="color" value="#B0BEC5"><span>Graphite</span></label>
+          </fieldset>
+        </div>
       </div>
-      <div class="card">
-        <div class="icon">📺</div>
-        <h3>Bilibili-style Player</h3>
-        <p>Playback speed 0.5x–2.0x; drag the left edge for brightness, the right edge for volume; swipe vertically to seek; orientation lock against accidental touches; fullscreen toggle; double-tap play/pause; controls auto-hide after 3 seconds.</p>
+    </section>
+    <section id="dev" class="section">
+      <h2>Development</h2>
+      <div>
+        <details>
+          <summary>Stack and source tree</summary>
+          <p>Kotlin · Jetpack Compose · Material 3 · Media3 ExoPlayer · Coil</p>
+          <p>Rotation uses <code>MediaExtractor</code> and <code>MediaMuxer.setOrientationHint</code> to preserve encoded video and audio.</p>
+          <p><a href="https://github.com/QianYuan1437/VideoRotator/tree/main/app/src/main/java/com/videorotator/">com/videorotator/</a> · <code>ui/</code> screens and player · <code>viewmodel/</code> jobs and state · <code>utils/</code> scanning and conversion</p>
+        </details>
+        <details>
+          <summary>Build and debug locally</summary>
+          <p>Install JDK 17 and Android SDK 34. Set <code>sdk.dir</code> in <code>local.properties</code>.</p>
+          <pre>./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
+        </details>
+        <details>
+          <summary>GitHub Actions</summary>
+          <p>App changes on main update the latest prerelease. A v* tag publishes a stable release. Changes limited to docs/ deploy the English and Chinese site only.</p>
+          <a href="https://github.com/QianYuan1437/VideoRotator/actions">View build history</a>
+        </details>
       </div>
-      <div class="card">
-        <div class="icon">📁</div>
-        <h3>Selectable Save Path</h3>
-        <p>Save converted videos to the app-private folder, Movies, DCIM, Download, or any custom path. The browse tab lets you navigate video files by directory.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🎨</div>
-        <h3>Theme &amp; Background Colors</h3>
-        <p>Eight theme swatches in two rows — tap one to see its name applied instantly. Background supports Light / Dark / Follow system. All choices are persisted and survive restarts.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🧭</div>
-        <h3>Four-Tab Bottom Navigation</h3>
-        <p>Video List, Conversion List, Conversion Config, Settings — with unified titles and spacing. The bottom navigation bar has 28dp rounded bottom corners with system gesture-bar insets, correctly adapting to rounded screen edges.</p>
-      </div>
-      <div class="card">
-        <div class="icon">⚙️</div>
-        <h3>Conversion Config Center</h3>
-        <p>Default output directory and rotation direction are persisted and shared by single and batch conversion. Jobs run in a serial queue with live progress and cancellation; “Converted” gathers every output, and the video list badges converted videos with filtering and de-duplication.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="design">
-  <div class="container">
-    <h2>Design Language</h2>
-    <p class="sub">Consistent · Rounded · Light-purple primary</p>
-    <div class="card" style="margin-bottom:24px;">
-      <h3 style="margin-bottom:16px;">8 Theme Colors (tap to switch)</h3>
-      <div class="swatches">
-        <div class="swatch"><div class="box" style="background:#B39DDB;">✓</div><span>Light Purple</span></div>
-        <div class="swatch"><div class="box" style="background:#F48FB1;">·</div><span>Sakura Pink</span></div>
-        <div class="swatch"><div class="box" style="background:#90CAF9;">·</div><span>Sky Blue</span></div>
-        <div class="swatch"><div class="box" style="background:#80CBC4;">·</div><span>Mint Green</span></div>
-        <div class="swatch"><div class="box" style="background:#FFCC80;">·</div><span>Vibrant Orange</span></div>
-        <div class="swatch"><div class="box" style="background:#E57373;">·</div><span>Rose Red</span></div>
-        <div class="swatch"><div class="box" style="background:#FFF59D;">·</div><span>Lemon Yellow</span></div>
-        <div class="swatch"><div class="box" style="background:#B0BEC5;">·</div><span>Graphite Gray</span></div>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <h3>Unified Corner Radius</h3>
-        <p>
-          <span class="chip">Cards / dialogs / buttons 20dp</span>
-          <span class="chip">Selection boxes / inputs 16dp</span>
-          <span class="chip">Chips / icon containers 12dp</span>
-          <span class="chip">Bottom nav 28dp bottom corners</span>
-          Every selection box, button and card follows the same radius system for visual consistency.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Light-Purple Palette</h3>
-        <p>Primary #B39DDB, accent #7E57C2, dark text #5E35B1, background #F8F4FC. Dark mode automatically switches to a deep-purple background with light-purple text, and Follow-system transitions seamlessly.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="dev">
-  <div class="container">
-    <h2>Development Guide</h2>
-    <p class="sub">Tech stack, project structure and build pipeline</p>
-
-    <table style="margin-bottom:32px;">
-      <tr><th>Module</th><th>Choice</th></tr>
-      <tr><td>Language</td><td>Kotlin 1.9.22</td></tr>
-      <tr><td>UI</td><td>Jetpack Compose + Material 3 (Compose BOM 2023.10.01)</td></tr>
-      <tr><td>Player</td><td>Media3 ExoPlayer 1.2.1</td></tr>
-      <tr><td>Rotation</td><td>MediaExtractor + MediaMuxer (setOrientationHint metadata rotation)</td></tr>
-      <tr><td>Thumbnails / Coroutines</td><td>Coil 2.5.0 / kotlinx-coroutines 1.7.3</td></tr>
-      <tr><td>Build</td><td>Gradle 7.6.3 · AGP 7.4.2 · JDK 17 · compileSdk 34 / minSdk 24</td></tr>
-    </table>
-
-    <h3 style="margin-bottom:16px;">Project Structure</h3>
-    <div class="step" style="margin-bottom:16px;padding-left:24px;">
-      <p><code>app/src/main/java/com/videorotator/</code></p>
-      <p><code>MainActivity.kt</code> — three-tab scaffold · <code>ui/components/</code> — player &amp; theme selector · <code>ui/screens/</code> — feature screens · <code>viewmodel/</code> — state management · <code>utils/</code> — scanning &amp; rotation</p>
-    </div>
-
-    <h3 style="margin-bottom:16px;">Build Locally</h3>
-    <div class="steps">
-      <div class="step">
-        <h4>Prepare the environment</h4>
-        <p>Install JDK 17 and the Android SDK, then set <code>sdk.dir</code> in <code>local.properties</code>.</p>
-      </div>
-      <div class="step">
-        <h4>Build the debug package</h4>
-        <p><code>./gradlew assembleDebug</code> — output at <code>app/build/outputs/apk/debug/app-debug.apk</code>.</p>
-      </div>
-      <div class="step">
-        <h4>Install &amp; test</h4>
-        <p><code>adb install -r app-debug.apk</code>, or open the app directly on an emulator / device to test rotation and playback.</p>
-      </div>
-    </div>
-
-    <h3 style="margin:32px 0 16px;">CI/CD (GitHub Actions)</h3>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">🚀</div>
-        <h3>Build &amp; Release</h3>
-        <p>Push to <code>main</code> → builds an APK and updates the <code>latest</code> pre-release; push a <code>v*</code> tag → creates a formal Release with an installable APK attached. See <a href="https://github.com/QianYuan1437/VideoRotator/releases">Releases</a>.</p>
-      </div>
-      <div class="card">
-        <div class="icon">📄</div>
-        <h3>Deploy Docs</h3>
-        <p>Any change under <code>docs/</code> automatically deploys this bilingual documentation site to GitHub Pages, so the docs update with every commit.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <p>VideoRotator — built with Kotlin + Jetpack Compose</p>
-    <p style="margin-top:6px;">
-      <a href="https://github.com/QianYuan1437/VideoRotator">GitHub</a> ·
-      <a href="https://github.com/QianYuan1437/VideoRotator/releases">Releases</a> ·
-      <a href="../../index.html">中文</a> ·
-      MIT License
-    </p>
-  </div>
-</footer>
-
+    </section>
+  </main>
+  <footer>
+    <span>VideoRotator · MIT</span>
+    <a href="https://github.com/QianYuan1437/VideoRotator">GitHub</a>
+    <a href="../index.html" lang="zh-CN">中文</a>
+  </footer>
 </body>
 </html>
